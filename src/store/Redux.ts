@@ -4,6 +4,7 @@ interface User {
     id: number,
     name: string,
     age: number,
+    img: string,
     status: boolean
 }
 
@@ -14,21 +15,23 @@ interface dataState {
 let initialState: dataState = {
     data: [
         {
-            name: 'Faridun',
+            id: 1,
+            name: 'Abdullo',
             age: 17,
-            status: true,
-            id: 1
+            img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb92CjXX6GH78BZ6Jb_zTzbTQtskWYzHXa3pvkzawzSg&s=10',
+            status: true
         },
         {
-            name: 'Afromin',
+            id: 2,
+            name: 'Umar',
             age: 16,
-            status: false,
-            id: 2
-        },
+            img: 'https://zooatlanta.org/wp-content/uploads/lion_ZA_2T0A7600.jpg',
+            status: false
+        }, 
     ]
 }
 
-export let dataSlice = createSlice({
+const dataSlice = createSlice({
     name: 'data',
     initialState,
     reducers: {
@@ -39,11 +42,11 @@ export let dataSlice = createSlice({
             state.data = [...state.data, payload]
         },
         editUser: (state, {payload}) => {
-            state.data = state.data.map((el) => el.id === payload.id ? {...el, ...payload} : el)
+            state.data = state.data.map((el) => el.id == payload.id ? {...el, ...payload} : el)
         }
     }
 })
 
-export let {deleteUser,addUser,editUser} = dataSlice.actions
+export let {deleteUser, addUser, editUser} = dataSlice.actions
 
 export default dataSlice.reducer
